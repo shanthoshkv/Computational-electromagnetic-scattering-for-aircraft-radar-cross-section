@@ -141,10 +141,10 @@ def draw_geom_3d(ax, V, F, color, alpha=0.75, lw=0.2, wireframe=False):
 def save_single(fig, path, dpi=180):
     fig.savefig(path, dpi=dpi, bbox_inches='tight', facecolor=BG)
     plt.close(fig)
-    print(f"  → {path.replace(BASE+'/', '')}")
+    print(f"  -> {path.replace(BASE+'/', '')}")
 
 
-print("Building geometries …")
+print("Building geometries ...")
 GEOMS = {
     'sphere':      (sphere_mesh(radius=1.0),      C_SPHERE),
     'flat_plate':  (flat_plate(2.0, 2.0),          C_PLATE),
@@ -161,7 +161,7 @@ for name, ((V, F), color) in GEOMS.items():
 # 01 — INDIVIDUAL GEOMETRY VIEWS  (iso / front / side / top / wireframe)
 # ═════════════════════════════════════════════════════════════════════════════
 
-print("\n[01] Individual geometry views …")
+print("\n[01] Individual geometry views ...")
 
 VIEW_ANGLES = {
     'iso':   (25, -135),
@@ -194,7 +194,7 @@ for name, ((V, F), color) in GEOMS.items():
 # 02 — INDIVIDUAL RCS POLAR PLOTS  (PO-only vs Full-physics, per aircraft)
 # ═════════════════════════════════════════════════════════════════════════════
 
-print("\n[02] Individual RCS polar plots …")
+print("\n[02] Individual RCS polar plots ...")
 
 N_AZ = 180
 az_angles = np.linspace(0, 360, N_AZ, endpoint=False)
@@ -205,11 +205,11 @@ aircraft_for_polar = [('conventional', C_CONV), ('stealth', C_STLTH),
 
 for name, color in aircraft_for_polar:
     (V, F), _ = GEOMS[name]
-    print(f"  {name}: PO-only sweep …")
+    print(f"  {name}: PO-only sweep ...")
     s_po = POAmplitudeSolver(V, F, FREQ_HZ)
     rcs_po = np.array([s_po.monostatic_rcs_dbsm(a) for a in az_angles])
 
-    print(f"  {name}: Full-physics sweep …")
+    print(f"  {name}: Full-physics sweep ...")
     s_full = DoubleBounce(V, F, FREQ_HZ)
     rcs_full = np.array([s_full.monostatic_rcs_dbsm(a) for a in az_angles])
 
@@ -259,11 +259,11 @@ save_single(fig, f'{BASE}/02_rcs_polar/flat_plate_polar_PO.png')
 # 03 — INDIVIDUAL RCS HEATMAPS (az × el, full physics)
 # ═════════════════════════════════════════════════════════════════════════════
 
-print("\n[03] Individual RCS heatmaps …")
+print("\n[03] Individual RCS heatmaps ...")
 
 for name, color in [('conventional', C_CONV), ('stealth', C_STLTH)]:
     (V, F), _ = GEOMS[name]
-    print(f"  {name}: heatmap (this is the slow one) …")
+    print(f"  {name}: heatmap (this is the slow one) ...")
     s = DoubleBounce(V, F, FREQ_HZ)
     azs  = np.linspace(0, 360, 90, endpoint=False)
     els  = np.linspace(-75, 75, 45)
@@ -289,13 +289,13 @@ for name, color in [('conventional', C_CONV), ('stealth', C_STLTH)]:
 # 04 — INDIVIDUAL FREQUENCY SWEEP PLOTS
 # ═════════════════════════════════════════════════════════════════════════════
 
-print("\n[04] Individual frequency sweep plots …")
+print("\n[04] Individual frequency sweep plots ...")
 
 for name, color in [('conventional', C_CONV), ('stealth', C_STLTH)]:
     (V, F), _ = GEOMS[name]
-    print(f"  {name}: nose-on sweep …")
+    print(f"  {name}: nose-on sweep ...")
     rcs_nose = physics_frequency_sweep(V, F, FREQS, 0.0, level='full')
-    print(f"  {name}: broadside sweep …")
+    print(f"  {name}: broadside sweep ...")
     rcs_broad = physics_frequency_sweep(V, F, FREQS, 90.0, level='full')
 
     for angle_name, rcs_arr in [('nose', rcs_nose), ('broadside', rcs_broad)]:
@@ -316,7 +316,7 @@ for name, color in [('conventional', C_CONV), ('stealth', C_STLTH)]:
 # 05 — RAM MATERIAL PLOTS
 # ═════════════════════════════════════════════════════════════════════════════
 
-print("\n[05] RAM material plots …")
+print("\n[05] RAM material plots ...")
 
 ram_models = {
     'Salisbury f0=10GHz': SalisburyScreen(10e9),
@@ -357,7 +357,7 @@ for (lbl, model), color in zip(ram_models.items(), ram_colors):
 # 06 — INDIVIDUAL MECHANISM BREAKDOWN PLOTS
 # ═════════════════════════════════════════════════════════════════════════════
 
-print("\n[06] Mechanism breakdown plots …")
+print("\n[06] Mechanism breakdown plots ...")
 
 mech_keys = [('PO only', C_PO, 'Specular Reflection (PO)'),
              ('PTD edge', C_PTD, 'Edge Diffraction (PTD)'),
@@ -365,7 +365,7 @@ mech_keys = [('PO only', C_PO, 'Specular Reflection (PO)'),
 
 for name, color in [('conventional', C_CONV), ('stealth', C_STLTH)]:
     (V, F), _ = GEOMS[name]
-    print(f"  {name}: breakdown sweep …")
+    print(f"  {name}: breakdown sweep ...")
     bd = breakdown_sweep(V, F, FREQ_HZ, n=180)
 
     for key, mcolor, full_label in mech_keys:
@@ -386,7 +386,7 @@ for name, color in [('conventional', C_CONV), ('stealth', C_STLTH)]:
 # 07 — COMPARISON PLOTS
 # ═════════════════════════════════════════════════════════════════════════════
 
-print("\n[07] Comparison plots …")
+print("\n[07] Comparison plots ...")
 
 # Overlay polar — all 6 geometries
 all_rcs = {}
@@ -444,7 +444,7 @@ save_single(fig, f'{BASE}/07_comparison/reduction_bar_chart.png')
 # 08 — PHYSICS EXPLANATION DIAGRAMS
 # ═════════════════════════════════════════════════════════════════════════════
 
-print("\n[08] Physics diagrams …")
+print("\n[08] Physics diagrams ...")
 
 # Salisbury screen
 fig, ax = plt.subplots(figsize=(8, 7), facecolor=BG)
@@ -496,7 +496,7 @@ for name, color in [('conventional', C_CONV), ('stealth', C_STLTH)]:
 
 
 print("\n" + "="*70)
-print(f"✓ ALL PPT ASSETS GENERATED in {BASE}")
+print(f"ALL PPT ASSETS GENERATED in {BASE}")
 total_files = sum(len(os.listdir(f'{BASE}/{d}')) for d in DIRS)
 print(f"  Total images: {total_files}")
 for d in DIRS:
